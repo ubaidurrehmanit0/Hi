@@ -1,0 +1,26 @@
+from django.urls import path
+from django.conf import settings
+from django.conf.urls.static import static
+from . import views
+
+app_name = 'onlinecourse'
+
+urlpatterns = [
+    # Course and account routes
+    path('', views.CourseListView.as_view(), name='index'),
+    path('registration/', views.registration_request, name='registration'),
+    path('login/', views.login_request, name='login'),
+    path('logout/', views.logout_request, name='logout'),
+
+    # Course details and enrollment
+    path('<int:pk>/', views.CourseDetailView.as_view(), name='course_details'),
+    path('<int:course_id>/enroll/', views.enroll, name='enroll'),
+
+    # Assessment submission and results
+    path('<int:course_id>/submit/', views.submit, name='submit'),
+    path(
+        '<int:course_id>/exam_result/<int:submission_id>/',
+        views.show_exam_result,
+        name='show_exam_result'
+    ),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
