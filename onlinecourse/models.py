@@ -89,11 +89,20 @@ class Enrollment(models.Model):
 # Assessment question associated with a course
 class Question(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE)
-    text = models.CharField(max_length=200, default="Question")
-    grade = models.FloatField(default=0)
+    question_text = models.CharField(max_length=200, default="Question")
+    grade = models.IntegerField(default=0)
+
+    @property
+    def text(self):
+        """Backward-compatible alias for templates using question.text."""
+        return self.question_text
+
+    @text.setter
+    def text(self, value):
+        self.question_text = value
 
     def __str__(self):
-        return self.text
+        return self.question_text
 
     def is_get_score(self, selected):
         """Check whether the selected choices exactly match the correct choices."""
@@ -111,11 +120,20 @@ class Question(models.Model):
 # Answer choice belonging to a question
 class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    text = models.CharField(max_length=200, default="Choice")
+    choice_text = models.CharField(max_length=200, default="Choice")
     is_correct = models.BooleanField(default=False)
 
+    @property
+    def text(self):
+        """Backward-compatible alias for templates using choice.text."""
+        return self.choice_text
+
+    @text.setter
+    def text(self, value):
+        self.choice_text = value
+
     def __str__(self):
-        return self.text
+        return self.choice_text
 
 
 # An enrollment can have multiple exam submissions; each submission can select multiple choices
