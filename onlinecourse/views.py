@@ -188,6 +188,7 @@ def show_exam_result(request, course_id, submission_id):
         'submission': submission,
         'grade': round(grade, 2),
         'question_results': question_results,
+        'selected_ids': selected_ids,
     }
     return render(
         request,
